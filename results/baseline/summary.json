@@ -1,0 +1,36 @@
+{
+  "seed_start": 20000000,
+  "games": 128,
+  "seat_assignment": "case index modulo 8",
+  "rules": {
+    "turn_action_caps": [
+      50
+    ]
+  },
+  "engine_version": "1.0.0",
+  "game_version": "36.6.3.253932",
+  "engine_build": {
+    "source_hash": "c807e9aa1a6746ee",
+    "profile": "release",
+    "file": "C:\\Users\\Limit\\.local\\share\\heartstone-stage-a\\.venv\\Lib\\site-packages\\taverngym\\_core.pyd"
+  },
+  "batch_size": 32,
+  "by_policy": {
+    "script": {
+      "mean_placement": 4.4765625,
+      "top4_rate": 0.46875,
+      "first_rate": 0.1171875,
+      "games": 128,
+      "turn_limit_games": 0,
+      "truncated_combats": 0
+    },
+    "random": {
+      "mean_placement": 7.9453125,
+      "top4_rate": 0.0,
+      "first_rate": 0.0,
+      "games": 128,
+      "turn_limit_games": 0,
+      "truncated_combats": 0
+    }
+  }
+}
