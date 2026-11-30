@@ -1,6 +1,7 @@
 """Build the Chinese Stage A results report and validation curve from measured runs."""
 
 import argparse
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -8,6 +9,8 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from evaluate_stage_a import FULL_RULES, summarize
+from train_stage_a import weights_hash
 
 
 def read_json(path):
@@ -18,11 +21,42 @@ def read_rows(path):
     return [json.loads(row) for row in path.read_text(encoding="utf-8").splitlines() if row]
 
 
+def verify_evidence(summary, cases, expected, checkpoint, exploratory):
+    import torch
+    from bgagent.model import TavernNet
+    from bgagent.policy import model_config_from
+
+    if not exploratory and (summary["games"], summary["seed_start"]) != (512, 30_000_000):
+        raise ValueError("Formal Stage A report requires the preregistered 512 seeds starting at 30000000")
+    if summary["rules"] != FULL_RULES or summary["game_version"] != "36.6.3.253932":
+        raise ValueError("Evaluation does not use the frozen Stage A rules and patch")
+    for index, row in enumerate(cases):
+        if (row["seed"], row["seat"]) != (summary["seed_start"] + index, index % 8):
+            raise ValueError(f"Missing, duplicated, or incorrectly seated case at index {index}")
+        if row["model_minus_script"] != row["model"]["placement"] - row["script"]["placement"]:
+            raise ValueError(f"Incorrect placement difference in case {index}")
+        if any(not 1 <= row[arm]["placement"] <= 8 for arm in ("model", "random", "script")):
+            raise ValueError(f"Invalid placement in case {index}")
+    measured = summarize(cases, ["script", "random", "model"])
+    if any(summary[key] != value for key, value in measured.items()):
+        raise ValueError("Published summary does not agree with the per-game results")
+    with checkpoint.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != summary["model"]["sha256"]:
+            raise ValueError("Checkpoint file differs from the model used in the paired test")
+    ck = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    net = TavernNet(model_config_from(ck))
+    net.load_state_dict(ck["model"])
+    if ck["validation"] != expected or weights_hash(net) != expected["weights_sha256"]:
+        raise ValueError("Actual model weights do not match the validation winner")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--test", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--checkpoint", type=Path, help="frozen weights if moved since evaluation")
+    parser.add_argument("--exploratory", action="store_true", help="report diagnostic samples separately from acceptance")
     args = parser.parse_args()
     summary = read_json(args.test / "summary.json")
     cases = read_rows(args.test / "pairs.jsonl")
@@ -35,6 +69,8 @@ def main():
     expected = min(valid, key=lambda item: (item["avg_placement"], item["iteration"]))
     if summary["model"].get("checkpoint_validation") != expected:
         raise ValueError("Tested checkpoint does not match the validation winner of this run")
+    checkpoint = args.checkpoint or Path(summary["model"]["checkpoint"])
+    verify_evidence(summary, cases, expected, checkpoint, args.exploratory)
     totals = {}
     cumulative = 0
     for point in train:
@@ -59,6 +95,8 @@ def main():
     lo, hi = cmp["bootstrap_95ci"]
     verdict = {"model_beats_script": "达到预设标准", "criterion_not_met": "未达到预设标准",
                "insufficient_evidence": "证据不足"}[cmp["verdict"]]
+    if args.exploratory:
+        verdict = "诊断样本"
     first, last = train[0], train[-1]
     rows = [
         "# 酒馆战棋阶段 A 训练结果", "",
