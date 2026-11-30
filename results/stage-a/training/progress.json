@@ -1,0 +1,21 @@
+{
+  "iteration": 80,
+  "decisions": 2635281,
+  "rollout_and_update_seconds": 636.3,
+  "rollout_and_update_decisions_per_second": 4141.6,
+  "optimizer_updates": 640,
+  "skipped_optimizer_steps": 0,
+  "rejected_actions": 2,
+  "dropped_trajectories": 0,
+  "selection": {
+    "games": 64,
+    "avg_placement": 3.328,
+    "ci95": 0.474,
+    "top1": 0.172,
+    "top4": 0.75,
+    "iteration": 80,
+    "seed": 25000000,
+    "weights_sha256": "12779cb66093d62068ebf49f4d42ef4f3c3ded0f553e3a3cd3020f89b8291dea"
+  },
+  "candidate": "best.pt"
+}

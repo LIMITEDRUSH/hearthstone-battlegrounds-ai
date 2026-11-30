@@ -92,7 +92,8 @@ def main():
     plt.close(fig)
 
     cmp = summary["paired"]
-    lo, hi = cmp["bootstrap_95ci"]
+    bounds = cmp["bootstrap_95ci"]
+    interval = f"[{bounds[0]:+.3f}, {bounds[1]:+.3f}]" if bounds else "样本不足，无法估计"
     verdict = {"model_beats_script": "达到预设标准", "criterion_not_met": "未达到预设标准",
                "insufficient_evidence": "证据不足"}[cmp["verdict"]]
     if args.exploratory:
@@ -102,7 +103,7 @@ def main():
         "# 酒馆战棋阶段 A 训练结果", "",
         f"**{verdict}。** 模型与脚本在 {len(cases)} 个独立配对种子上的平均名次差"
         f"为 **{cmp['mean_model_minus_script']:+.3f}**，95% 配对自助法区间为 "
-        f"[{lo:+.3f}, {hi:+.3f}]。差值采用模型名次减脚本名次，数值越低越好。", "",
+        f"{interval}。差值采用模型名次减脚本名次，数值越低越好。", "",
         "| 待测席位策略 | 平均名次 | 前四率 | 第一率 | 局数 |", "| --- | ---: | ---: | ---: | ---: |",
     ]
     for key, label in (("model", "冻结模型"), ("script", "内置脚本"), ("random", "随机合法动作")):
@@ -119,10 +120,20 @@ def main():
         f"- 度量日志从 {first['time']} 至 {last['time']}（本机时间）。累计采样 "
         f"{sum(x['rollout_s'] for x in train):.1f} 秒、梯度更新 {sum(x['update_s'] for x in train):.1f} 秒。"
         "两者的合计未计入验证、写盘、启动和中断时间。",
+        f"- 训练记录中有 {sum(x['rejected'] for x in train)} 次学习席位动作被环境拒绝，"
+        f"丢弃轨迹 {sum(x['dropped'] for x in train)} 条，跳过优化器更新 "
+        f"{int(sum(x['skipped'] for x in train))} 次。发生拒绝时，上游日志只保存计数。",
         f"- 最终测试检查点文件 SHA-256 为 `{summary['model']['sha256']}`。", "",
         "![独立验证集上的平均名次变化](validation.png)", "",
-        "## 两局实际决策记录", "",
     ]
+    if all("board_t4" in row and "gold_left_t4" in row for row in (first, last)):
+        rows += ["## 模型的打法发生了什么变化", "",
+                 f"观察学习席位在第 4 回合主动结束招募时的局面。第 {first['iteration']} 批训练对局中，"
+                 f"场上平均有 {first['board_t4']:.2f} 个随从，平均剩 {first['gold_left_t4']:.2f} 金币。"
+                 f"到第 {last['iteration']} 批，场上平均有 {last['board_t4']:.2f} 个随从，"
+                 f"平均剩 {last['gold_left_t4']:.2f} 金币。训练后的策略更常把前期金币花出去、建立场面。"
+                 "这些数值来自两批训练轨迹，单次买怪对最终名次的贡献仍需单独实验。", ""]
+    rows += ["## 两局实际决策记录", ""]
     for label, case in (("最好名次中的一局", min(cases, key=lambda x: x["model"]["placement"])),
                         ("最差名次中的一局", max(cases, key=lambda x: x["model"]["placement"]))):
         play = case["model"]

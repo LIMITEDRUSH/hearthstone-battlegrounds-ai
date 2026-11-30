@@ -1,0 +1,75 @@
+{
+  "seed_start": 30000000,
+  "games": 512,
+  "seat_assignment": "case index modulo 8",
+  "rules": {
+    "turn_action_caps": [
+      50
+    ]
+  },
+  "engine_version": "1.0.0",
+  "game_version": "36.6.3.253932",
+  "engine_build": {
+    "source_hash": "c807e9aa1a6746ee",
+    "profile": "release",
+    "file": "C:\\Users\\Limit\\.local\\share\\heartstone-stage-a\\.venv\\Lib\\site-packages\\taverngym\\_core.pyd"
+  },
+  "batch_size": 64,
+  "by_policy": {
+    "script": {
+      "mean_placement": 4.482421875,
+      "top4_rate": 0.498046875,
+      "first_rate": 0.111328125,
+      "games": 512,
+      "turn_limit_games": 0,
+      "truncated_combats": 0
+    },
+    "random": {
+      "mean_placement": 7.970703125,
+      "top4_rate": 0.0,
+      "first_rate": 0.0,
+      "games": 512,
+      "turn_limit_games": 0,
+      "truncated_combats": 0
+    },
+    "model": {
+      "mean_placement": 3.060546875,
+      "top4_rate": 0.80078125,
+      "first_rate": 0.18359375,
+      "games": 512,
+      "turn_limit_games": 0,
+      "truncated_combats": 0
+    }
+  },
+  "paired": {
+    "mean_model_minus_script": -1.421875,
+    "bootstrap_95ci": [
+      -1.662109375,
+      -1.177734375
+    ],
+    "bootstrap_repeats": 10000,
+    "verdict": "model_beats_script"
+  },
+  "model": {
+    "checkpoint": "C:\\Users\\Limit\\OneDrive\\Documents\\ChatGPT\\Heartstone\\results\\stage-a\\policy.pt",
+    "sha256": "7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9",
+    "iteration": 80,
+    "device": "cuda",
+    "inference": "greedy, bfloat16 autocast",
+    "action_filters": {
+      "move_cap": 6,
+      "cancel_cap": 2,
+      "no_refreeze": true
+    },
+    "checkpoint_validation": {
+      "games": 64,
+      "avg_placement": 3.328,
+      "ci95": 0.474,
+      "top1": 0.172,
+      "top4": 0.75,
+      "iteration": 80,
+      "seed": 25000000,
+      "weights_sha256": "12779cb66093d62068ebf49f4d42ef4f3c3ded0f553e3a3cd3020f89b8291dea"
+    }
+  }
+}

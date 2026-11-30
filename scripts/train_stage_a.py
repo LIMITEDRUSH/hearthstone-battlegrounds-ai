@@ -193,6 +193,14 @@ def train(args):
             boundary = 1 if trainer.it == 0 else (trainer.it // interval + 1) * interval
             cfg.iterations = min(boundary, target)
             trainer.run()
+        if trainer.device.type == "cuda" and trainer.it > iteration:
+            write_json(run / "gpu_peak.json", {
+                "gpu": torch.cuda.get_device_name(trainer.device),
+                "iterations_at_start": iteration,
+                "iterations_at_end": trainer.it,
+                "peak_allocated_bytes": torch.cuda.max_memory_allocated(trainer.device),
+                "peak_reserved_bytes": torch.cuda.max_memory_reserved(trainer.device),
+            })
         print(f"Completed {trainer.it} updates. Checkpoint: {latest}. Frozen candidate: {run / 'best.pt'}",
               flush=True)
     finally:

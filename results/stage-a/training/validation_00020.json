@@ -1,0 +1,10 @@
+{
+  "games": 64,
+  "avg_placement": 4.891,
+  "ci95": 0.49,
+  "top1": 0.062,
+  "top4": 0.422,
+  "iteration": 20,
+  "seed": 25000000,
+  "weights_sha256": "4bcdbc830498911f724c8c8186d1c54e489f320bdec5b909ed64e1515de93057"
+}

@@ -1,0 +1,7 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "iterations_at_start": 0,
+  "iterations_at_end": 3,
+  "peak_allocated_bytes": 924722688,
+  "peak_reserved_bytes": 1140850688
+}
