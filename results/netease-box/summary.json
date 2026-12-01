@@ -1,0 +1,617 @@
+{
+  "source": "local NetEase HSAng HSAR replays",
+  "files": 65,
+  "versions": {
+    "37.0.0.0": 65
+  },
+  "outcomes": {
+    "exported": 52,
+    "out_of_scope_game_type": 11,
+    "no_verified_boards": 2
+  },
+  "game_types": {
+    "23": 54,
+    "37": 11
+  },
+  "observed_solo_combats": 648,
+  "excluded_combat_turns": {
+    "no_visible_minions_in_setup": 15
+  },
+  "opponent_boards": 633,
+  "minion_instances": 3183,
+  "unknown_tier": 19,
+  "observed_keywords": [
+    "DIVINE_SHIELD",
+    "TAUNT",
+    "REBORN",
+    "STEALTH",
+    "VENOMOUS",
+    "POISONOUS",
+    "WINDFURY",
+    "MEGA_WINDFURY"
+  ],
+  "games": [
+    {
+      "game": "e749bc5618bd1474",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 12,
+      "boards": 12,
+      "excluded_turns": {}
+    },
+    {
+      "game": "39b739ad6a7168e4",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 10,
+      "boards": 9,
+      "excluded_turns": {
+        "1": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "91d40b9303a142af",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 14,
+      "excluded_turns": {}
+    },
+    {
+      "game": "a3238dbc138f3703",
+      "version": "37.0.0.0",
+      "game_type": 37,
+      "status": "out_of_scope_game_type"
+    },
+    {
+      "game": "b4c880e55d5e4da8",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 13,
+      "boards": 13,
+      "excluded_turns": {}
+    },
+    {
+      "game": "7d137a2e56f03469",
+      "version": "37.0.0.0",
+      "game_type": 37,
+      "status": "out_of_scope_game_type"
+    },
+    {
+      "game": "560df65401ad4a70",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 14,
+      "excluded_turns": {}
+    },
+    {
+      "game": "87d301b4e9778cfc",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 9,
+      "boards": 9,
+      "excluded_turns": {}
+    },
+    {
+      "game": "3d598149175ca49d",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 10,
+      "boards": 9,
+      "excluded_turns": {
+        "1": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "c397fc69035e9b5e",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 14,
+      "excluded_turns": {}
+    },
+    {
+      "game": "d16b5440b4a9e207",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 10,
+      "boards": 10,
+      "excluded_turns": {}
+    },
+    {
+      "game": "049280483e831087",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 12,
+      "boards": 12,
+      "excluded_turns": {}
+    },
+    {
+      "game": "d0842b60f6767c87",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "no_verified_boards",
+      "observed_combat_turns": 0,
+      "boards": 0,
+      "excluded_turns": {}
+    },
+    {
+      "game": "dbaaa69cb860e8ad",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 12,
+      "boards": 12,
+      "excluded_turns": {}
+    },
+    {
+      "game": "0a4cf5c80f792693",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 14,
+      "excluded_turns": {}
+    },
+    {
+      "game": "949bb1d302513507",
+      "version": "37.0.0.0",
+      "game_type": 37,
+      "status": "out_of_scope_game_type"
+    },
+    {
+      "game": "5e03c1d5cf350b1d",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 12,
+      "boards": 12,
+      "excluded_turns": {}
+    },
+    {
+      "game": "fe364351ec427551",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 16,
+      "boards": 16,
+      "excluded_turns": {}
+    },
+    {
+      "game": "181dc29e996e69ed",
+      "version": "37.0.0.0",
+      "game_type": 37,
+      "status": "out_of_scope_game_type"
+    },
+    {
+      "game": "75fe59205bc33554",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 9,
+      "boards": 9,
+      "excluded_turns": {}
+    },
+    {
+      "game": "4a2f86790be22c73",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 12,
+      "boards": 12,
+      "excluded_turns": {}
+    },
+    {
+      "game": "9fa3770e6bbcde83",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 14,
+      "excluded_turns": {}
+    },
+    {
+      "game": "897ba1db272f2fe9",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 13,
+      "boards": 13,
+      "excluded_turns": {}
+    },
+    {
+      "game": "8cbaae545db79b77",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "no_verified_boards",
+      "observed_combat_turns": 0,
+      "boards": 0,
+      "excluded_turns": {}
+    },
+    {
+      "game": "258b14934988db29",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 11,
+      "boards": 11,
+      "excluded_turns": {}
+    },
+    {
+      "game": "27b6407937828d63",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 13,
+      "boards": 12,
+      "excluded_turns": {
+        "1": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "e610321c24d68e37",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 12,
+      "boards": 11,
+      "excluded_turns": {
+        "1": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "f62ac30c75b356d4",
+      "version": "37.0.0.0",
+      "game_type": 37,
+      "status": "out_of_scope_game_type"
+    },
+    {
+      "game": "b2d717d568059a00",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 11,
+      "boards": 11,
+      "excluded_turns": {}
+    },
+    {
+      "game": "1f04bfaa817d9f1b",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 12,
+      "boards": 12,
+      "excluded_turns": {}
+    },
+    {
+      "game": "4fe2b8be277fec53",
+      "version": "37.0.0.0",
+      "game_type": 37,
+      "status": "out_of_scope_game_type"
+    },
+    {
+      "game": "729ac8863ae4556e",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 14,
+      "excluded_turns": {}
+    },
+    {
+      "game": "8d17df76be3806dc",
+      "version": "37.0.0.0",
+      "game_type": 37,
+      "status": "out_of_scope_game_type"
+    },
+    {
+      "game": "5ea09f510705b4f9",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 13,
+      "excluded_turns": {
+        "1": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "a518a4b60c05ee13",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 15,
+      "boards": 15,
+      "excluded_turns": {}
+    },
+    {
+      "game": "4ef1617dfd2515d0",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 10,
+      "boards": 9,
+      "excluded_turns": {
+        "3": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "d279e50c4e319283",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 16,
+      "boards": 16,
+      "excluded_turns": {}
+    },
+    {
+      "game": "77d72e5f94b2fa9e",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 13,
+      "boards": 12,
+      "excluded_turns": {
+        "2": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "164b270883f9f0c9",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 13,
+      "excluded_turns": {
+        "2": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "7f23390df940f43a",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 14,
+      "excluded_turns": {}
+    },
+    {
+      "game": "71fdeba7badf2b72",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 14,
+      "excluded_turns": {}
+    },
+    {
+      "game": "e61b383c0e84628e",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 8,
+      "boards": 8,
+      "excluded_turns": {}
+    },
+    {
+      "game": "84a01c26b524df8c",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 13,
+      "boards": 12,
+      "excluded_turns": {
+        "1": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "8d31031dbea014ae",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 13,
+      "boards": 13,
+      "excluded_turns": {}
+    },
+    {
+      "game": "2a39e5ac3b1aa623",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 13,
+      "excluded_turns": {
+        "1": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "c3e063cdaf652156",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 16,
+      "boards": 16,
+      "excluded_turns": {}
+    },
+    {
+      "game": "8043df362c3d3265",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 14,
+      "excluded_turns": {}
+    },
+    {
+      "game": "9838fa53e7d5c5a6",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 10,
+      "boards": 10,
+      "excluded_turns": {}
+    },
+    {
+      "game": "341a4e30a6534184",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 14,
+      "excluded_turns": {}
+    },
+    {
+      "game": "606839e815186b35",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 13,
+      "excluded_turns": {
+        "3": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "4ec18049e8af5386",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 13,
+      "boards": 13,
+      "excluded_turns": {}
+    },
+    {
+      "game": "7df395737080be90",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 15,
+      "boards": 15,
+      "excluded_turns": {}
+    },
+    {
+      "game": "0fb6df2309b8d7ec",
+      "version": "37.0.0.0",
+      "game_type": 37,
+      "status": "out_of_scope_game_type"
+    },
+    {
+      "game": "723a2dc3ecedab4b",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 8,
+      "boards": 8,
+      "excluded_turns": {}
+    },
+    {
+      "game": "32e03b63dd83644f",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 13,
+      "boards": 12,
+      "excluded_turns": {
+        "1": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "a8c7d7282e3d66a3",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 12,
+      "boards": 12,
+      "excluded_turns": {}
+    },
+    {
+      "game": "25e181342484557f",
+      "version": "37.0.0.0",
+      "game_type": 37,
+      "status": "out_of_scope_game_type"
+    },
+    {
+      "game": "09f1cacaac1f779d",
+      "version": "37.0.0.0",
+      "game_type": 37,
+      "status": "out_of_scope_game_type"
+    },
+    {
+      "game": "5a04e25b9eceb87a",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 14,
+      "boards": 13,
+      "excluded_turns": {
+        "2": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "ce0f3d31ea904e8f",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 11,
+      "boards": 11,
+      "excluded_turns": {}
+    },
+    {
+      "game": "2521edcde0fc3267",
+      "version": "37.0.0.0",
+      "game_type": 37,
+      "status": "out_of_scope_game_type"
+    },
+    {
+      "game": "4786e013b4166c11",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 15,
+      "boards": 14,
+      "excluded_turns": {
+        "1": "no_visible_minions_in_setup"
+      }
+    },
+    {
+      "game": "2de2969621d367ce",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 10,
+      "boards": 10,
+      "excluded_turns": {}
+    },
+    {
+      "game": "16384b35db9cc1d1",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 9,
+      "boards": 9,
+      "excluded_turns": {}
+    },
+    {
+      "game": "ec01a1141871a974",
+      "version": "37.0.0.0",
+      "game_type": 23,
+      "status": "exported",
+      "observed_combat_turns": 9,
+      "boards": 8,
+      "excluded_turns": {
+        "1": "no_visible_minions_in_setup"
+      }
+    }
+  ]
+}

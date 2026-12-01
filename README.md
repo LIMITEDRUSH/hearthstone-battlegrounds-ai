@@ -1,8 +1,14 @@
-# 酒馆战棋 AI · 阶段 A
+# 酒馆战棋 AI
 
 用固定版本的 TavernGym 在本机生成八人单排对局，使用社区 PPO 从随机权重训练自己的策略，再检验它能否稳定超过内置脚本。游戏补丁为 36.6.3，训练与评估使用相同的每回合 50 动作上限。[项目规划](PROJECT_PLAN.md) · [官方模拟器](https://github.com/MCG-NJU/AutoTavern/tree/fb61201a557ddd36a411cf44aac51ce4d9b606ce) · [社区训练器](https://github.com/oversized93/bg-tavern-agent/tree/e7a747f3b997ca88fa02670a591339ff91904f9d)
 
-**阶段 A 已通过独立验收。** 在 512 个训练和选模都未使用的种子上，同一席位换上模型后，平均名次从 4.48 提升到 3.06，前四率从 49.8% 提升到 80.1%。本机项目目录中保存了可直接加载的权重。Git 管理代码、配置和逐局证据，权重单独存放。[结果报告与曲线](results/stage-a/RESULTS.md) · [本机模型权重](results/stage-a/policy.pt) · [512 组逐局记录](results/stage-a/holdout/pairs.jsonl)
+**阶段 A 已通过独立验收。** 在 512 个训练和选模都未使用的种子上，同一席位换上模型后，平均名次从 4.48 提升到 3.06，前四率从 49.8% 提升到 80.1%。克隆仓库即可取得训练权重、配置和逐局记录。[结果报告与曲线](results/stage-a/RESULTS.md) · [A1 模型权重](results/stage-a/policy.pt) · [512 组逐局记录](results/stage-a/holdout/pairs.jsonl)
+
+网易炉石盒子的本地录像读取实验已单独保存。数据来自盒子的 HSAR 原始回放，按游戏和回合记录可见对手阵容，可用于检查训练对手与真人场面的差异。[读取方法与样本说明](results/netease-box/README.md)
+
+[真人数据下载结果](results/real-board-downloads/README.md)汇总了已保存的海内外实战录像、逐回合对手阵容、玩家操作记录，以及它们各自适用的游戏版本。
+
+**阶段 B 用真人录像里的对手阵容继续训练 A1。** 两个分支从同一份权重出发，在相同的 PPO 训练预算下比较加入真人阵容的效果。报告给出网易盒子留出录像、原生游戏日志和内置脚本三项测试的逐局结果。[阶段 B 实验报告](results/stage-b/RESULTS.md) · [真人阵容续训权重](results/stage-b/policy.pt) · [纯脚本续训对照权重](results/stage-b/control.pt)
 
 ## Windows 环境
 

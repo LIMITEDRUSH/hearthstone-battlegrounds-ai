@@ -4,4 +4,7 @@ __pycache__/
 .venv/
 runs/
 *.pt
+!results/stage-a/policy.pt
+!results/stage-b/policy.pt
+!results/stage-b/control.pt
 *.pt.tmp

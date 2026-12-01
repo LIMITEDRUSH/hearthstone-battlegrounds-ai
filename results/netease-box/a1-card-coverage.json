@@ -1,0 +1,17 @@
+{
+  "engine_game_version": "36.6.3.253932",
+  "games_with_boards": 52,
+  "boards": 633,
+  "minion_occurrences": 3183,
+  "unique_minion_ids": 450,
+  "exact_id_lookup_by_occurrence": {
+    "listed_with_implementation": 3159,
+    "listed_without_implementation": 24
+  },
+  "boards_with_all_minions_listed_and_marked_implemented": 614,
+  "missing_card_ids_by_occurrence": {},
+  "listed_without_implementation_by_occurrence": {
+    "BG27_023": 21,
+    "BG27_023_G": 3
+  }
+}

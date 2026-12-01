@@ -1,0 +1,70 @@
+{
+  "unit": "one nonempty observed opposing seat board at source capture time; not unique games",
+  "input_sources": {
+    "battlebytes": {
+      "boards": 478,
+      "minion_entries": 2452,
+      "modes": {
+        "solo": 478
+      }
+    },
+    "client-log": {
+      "boards": 67,
+      "minion_entries": 324,
+      "modes": {
+        "solo": 67
+      }
+    },
+    "github-replays": {
+      "boards": 82,
+      "minion_entries": 417,
+      "modes": {
+        "solo": 82
+      }
+    },
+    "jawslouis": {
+      "boards": 467,
+      "minion_entries": 3153,
+      "modes": {
+        "solo": 467
+      }
+    },
+    "netease-hsar": {
+      "boards": 995,
+      "minion_entries": 4987,
+      "modes": {
+        "solo": 852,
+        "duos": 143
+      }
+    },
+    "tavern-ledger-corpus": {
+      "boards": 870,
+      "minion_entries": 4167,
+      "modes": {
+        "duos": 809,
+        "solo": 61
+      }
+    },
+    "tavern-ledger-fixtures": {
+      "boards": 139,
+      "minion_entries": 638,
+      "modes": {
+        "duos": 116,
+        "solo": 23
+      }
+    },
+    "tavern-lens": {
+      "boards": 2,
+      "minion_entries": 10,
+      "modes": {
+        "solo": 2
+      }
+    }
+  },
+  "rows": 3100,
+  "minion_entries": 16148,
+  "rows_matching_another_ledger_view": 104,
+  "rows_with_build_253932": 0,
+  "rows_with_card_id_and_stats_for_all_minions": 2633,
+  "sha256": "7fda664b0d1361a133c492e06203a418373b4e72ccc2038ff9be9f17039e1b73"
+}
