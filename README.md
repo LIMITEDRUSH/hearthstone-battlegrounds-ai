@@ -1,60 +1,55 @@
-# 酒馆战棋 AI
+# Hearthstone Battlegrounds AI
 
-用固定版本的 TavernGym 在本机生成八人单排对局，使用社区 PPO 从随机权重训练自己的策略，再检验它能否稳定超过内置脚本。游戏补丁为 36.6.3，训练与评估使用相同的每回合 50 动作上限。[项目规划](PROJECT_PLAN.md) · [官方模拟器](https://github.com/MCG-NJU/AutoTavern/tree/fb61201a557ddd36a411cf44aac51ce4d9b606ce) · [社区训练器](https://github.com/oversized93/bg-tavern-agent/tree/e7a747f3b997ca88fa02670a591339ff91904f9d)
+English · [<kbd>简体中文</kbd>](README.zh-CN.md)
 
-**阶段 A 已通过独立验收。** 在 512 个训练和选模都未使用的种子上，同一席位换上模型后，平均名次从 4.48 提升到 3.06，前四率从 49.8% 提升到 80.1%。克隆仓库即可取得训练权重、配置和逐局记录。[结果报告与曲线](results/stage-a/RESULTS.md) · [A1 模型权重](results/stage-a/policy.pt) · [512 组逐局记录](results/stage-a/holdout/pairs.jsonl)
+Train a policy to play eight-player solo Battlegrounds. A small Transformer reads the shop, hand and board, then chooses when to buy, sell, refresh, upgrade or end the turn. TavernGym runs the matches locally on patch **36.6.3.253932**. Proximal Policy Optimization (PPO) updates the policy from its final placements. [Project plan](PROJECT_PLAN.md) · [Pinned simulator](https://github.com/MCG-NJU/AutoTavern/tree/fb61201a557ddd36a411cf44aac51ce4d9b606ce) · [Community PPO trainer](https://github.com/oversized93/bg-tavern-agent/tree/e7a747f3b997ca88fa02670a591339ff91904f9d)
 
-网易炉石盒子的本地录像读取实验已单独保存。数据来自盒子的 HSAR 原始回放，按游戏和回合记录可见对手阵容，可用于检查训练对手与真人场面的差异。[读取方法与样本说明](results/netease-box/README.md)
+## Which checkpoint should I use?
 
-[真人数据下载结果](results/real-board-downloads/README.md)汇总了已保存的海内外实战录像、逐回合对手阵容、玩家操作记录，以及它们各自适用的游戏版本。
+**Start with A1.** Across 512 held-out seeds, A1 averaged **3.06** against seven scripted opponents. The built-in bot averaged **4.48** in the same seat on the same seeds. A1 finished in the top four in **80.1%** of games. [A1 weights](results/stage-a/policy.pt) · [Stage A report](results/stage-a/RESULTS.md) · [Per-game results](results/stage-a/holdout/pairs.jsonl)
 
-**阶段 B 用真人录像里的对手阵容继续训练 A1。** 两个分支从同一份权重出发，在相同的 PPO 训练预算下比较加入真人阵容的效果。报告给出网易盒子留出录像、原生游戏日志和内置脚本三项测试的逐局结果。[阶段 B 实验报告](results/stage-b/RESULTS.md) · [真人阵容续训权重](results/stage-b/policy.pt) · [纯脚本续训对照权重](results/stage-b/control.pt)
+| Checkpoint | Training opponents | Result |
+| --- | --- | --- |
+| [A1](results/stage-a/policy.pt) | Four shared-policy learners and four scripted bots, starting from random weights | Beat the built-in bot in the paired test |
+| [Recorded-board candidate](results/stage-b/policy.pt) | Continued from A1 with two scripted bots and two seats playing recorded boards | Averaged 6.13 on held-out replay boards, compared with 6.03 for A1 |
+| [Script-only control](results/stage-b/control.pt) | Continued from A1 with four scripted bots and the same training budget | Averaged 6.01 on the same replay boards |
 
-## Windows 环境
+Lower placement is better. The recorded-board experiment used simulated lobbies and separate source games for training, validation and testing. Its results varied by opponent source, and the paired intervals included zero. [Stage B report](results/stage-b/RESULTS.md)
 
-在项目根目录使用 PowerShell 7.4 或以上版本。安装脚本使用 Git、uv 和 NVIDIA 驱动，在用户目录下建立隔离环境，固定两份上游源码与 Rust 编译器，并构建 TavernGym 的原生扩展。下载与编译仅在准备环境时需要。运行实验使用本地 CPU 和 GPU。
+## Run your first game on Windows
+
+Use PowerShell 7.4 or later with Git, uv, curl and an NVIDIA driver. From the repository root, build the pinned simulator and trainer in an isolated environment under your user profile. The setup script accepts `-DirectNetwork` if a configured Git proxy is unavailable.
 
 ```powershell
 pwsh -NoProfile -File scripts/setup_stage_a.ps1
 $stageRoot = Join-Path $env:USERPROFILE '.local/share/heartstone-stage-a'
 $py = Join-Path $stageRoot '.venv/Scripts/python.exe'
+& $py scripts/replay_stage_a.py --verify results/replay.json
 ```
 
-若 Git 的本地代理不可达且本机可直连，可给安装脚本添加 `-DirectNetwork`。环境默认放在 OneDrive 之外。每个新的独立训练使用各自的运行目录。
+The included replay shows what one decision means. On turn one of seed 4070, seat 0 buys Scarlet Survivor. Gold falls from three to zero and the hand grows from zero cards to one. The command replays all 1,265 actions and checks the final state hash. [Replay and example purchase](results/replay.json)
 
-## 从一局游戏看到一次参数更新
+To record another game, compare the bot with random legal actions, or verify one PPO update before a full run, use the same environment. The original 128-seed baseline averaged 4.48 for the bot and 7.95 for random legal actions. [Baseline results](results/baseline/summary.json)
 
 ```powershell
-& $py scripts/replay_stage_a.py --output results/replay.json
-& $py scripts/replay_stage_a.py --verify results/replay.json
+& $py scripts/replay_stage_a.py --output runs/replay.json
 & $py scripts/evaluate_stage_a.py --games 128 --seed 20000000 --output runs/baseline
 & $py scripts/train_stage_a.py --preset smoke --run (Join-Path $stageRoot 'runs/smoke') --iterations 1 --device cuda
 ```
 
-重放示例记录随机种子、各席位的动作、购买前后的金币和手牌，以及终局名次。验证时从种子重放动作，核对完整终局状态的 SHA-256。基线程序让同一席位分别使用引擎脚本和随机合法动作，其余七席使用引擎脚本。烟雾测试使用小网络检查采样、PPO 更新、保存与验证。
-
-**从实际记录理解一次决策。** 在种子 4070 的第 1 回合，0 号席买入“血色幸存飞龙”，金币由 3 变为 0，手牌由 0 张变为 1 张。这局共记录 1,265 步动作，0 号席最后第 6 名。日后把该席位换成模型，它给合法动作打分，游戏依然用同样的规则扣钱、发牌。训练器将该席位的名次用于估计其决策的回报。[完整重放记录](results/replay.json)
-
-训练前的 128 个配对种子上，脚本平均第 4.48，随机策略平均第 7.95。这里每个席位均衡轮换。最终验收使用另一批种子，并在那批种子上重新运行脚本作为直接对照。[训练前基线](results/baseline/summary.json)
-
-## 训练与验证
+## Train and evaluate
 
 ```powershell
 $run = Join-Path $stageRoot 'runs/stage-a'
 & $py scripts/train_stage_a.py --preset small --run $run --device cuda --iterations 80
 ```
 
-`--iterations` 是本次运行要达到的总更新数。继续同一目录并提高这个值即可扩训。训练时每桌四个席位共享模型、四个席位使用脚本，前者共同提供训练数据。每个验证检查点使用独立于训练的固定种子，一席贪心策略对七席脚本。以验证平均名次最低者作为 `best.pt`，并列时取较早检查点。固定训练规则和学习率计划见 `stage_a.json`。重启恢复权重和优化器，以派生的训练种子开始新对局，尚在进行的轨迹会重新采集。
+The learner samples legal actions during training. Every ten iterations the evaluator plays 64 fixed validation games, taking the highest-scoring legal action. The checkpoint with the lowest validation mean becomes `best.pt`. Set `--iterations` to a higher total to resume a run. The published run collected 2,635,281 decisions. Sampling and gradient updates took 10.6 minutes on an RTX 4070 Ti. [Training settings](results/stage-a/training/stage_a.json) · [Timing](results/stage-a/training/progress.json) · [GPU memory measurements](results/stage-a/profile_gpu_peak.json)
 
-本机 RTX 4070 Ti 上，正式训练的采样与梯度更新共 10.6 分钟。另用相同 `small` 配置和独立种子 20261129 跑了 3 次迭代测显存，PyTorch 实际分配峰值为 0.86 GiB，缓存分配器预留峰值为 1.06 GiB。这项短训测量只涵盖该进程的 PyTorch 分配器。[训练吞吐](results/stage-a/training/progress.json) · [短训显存测量](results/stage-a/profile_gpu_peak.json)
-
-## 独立验收与报告
-
-在选好模型后复制权重冻结它，并在新的输出目录中执行验收。示例的 512 个初始种子在八个受测座位上各使用 64 次。脚本、随机和模型各自打完同一清单的对局。测试集只用于评价已选定的模型。
+To reproduce the paired evaluation, use a fresh output directory. Training and evaluation both allow up to 50 actions per turn.
 
 ```powershell
-$delivery = Join-Path $stageRoot 'delivery'
-# 每次新验收使用全新的交付目录，以保留此前冻结的权重和结果。
+$delivery = Join-Path $stageRoot ('delivery-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $delivery -ErrorAction Stop | Out-Null
 $frozen = Join-Path $delivery 'policy.pt'
 Copy-Item -LiteralPath (Join-Path $run 'best.pt') -Destination $frozen -ErrorAction Stop
@@ -63,4 +58,6 @@ $test = Join-Path $delivery 'holdout'
 & $py scripts/report_stage_a.py --run $run --test $test --output $delivery
 ```
 
-主指标为同一初始种子与座位下的“模型名次减脚本名次”。配对 95% 区间上界小于零，表示这份模型在该组脚本对局上通过验收。报告同时列出前四率、第一率、实际局数和逐局记录。模型选择与最终测试相互独立。重新训练可将新的训练目录和不同的训练种子传给训练入口。
+## Replay data
+
+The repository includes **3,100 observed opponent boards** from several sources. Stage B used 568 boards from 49 solo NetEase replays for training. The bundled index contains card IDs, positions, observed stats and capture timing. [Dataset guide and downloads](results/real-board-downloads/README.md) · [NetEase replay format](results/netease-box/README.md) · [Source survey](REAL_BOARD_SOURCES.md) · [Stage B reproduction commands](results/stage-b/RESULTS.md)

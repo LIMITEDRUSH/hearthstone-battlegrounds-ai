@@ -1,4 +1,4 @@
-"""Build the Chinese Stage A results report and validation curve from measured runs."""
+"""Build English and Chinese Stage A reports and a shared validation curve."""
 
 import argparse
 import hashlib
@@ -100,7 +100,7 @@ def main():
         verdict = "诊断样本"
     first, last = train[0], train[-1]
     rows = [
-        "# 酒馆战棋阶段 A 训练结果", "",
+        "# 酒馆战棋阶段 A 训练结果", "", "[<kbd>English</kbd>](RESULTS.md) · 简体中文", "",
         f"**{verdict}。** 模型与脚本在 {len(cases)} 个独立配对种子上的平均名次差"
         f"为 **{cmp['mean_model_minus_script']:+.3f}**，95% 配对自助法区间为 "
         f"{interval}。差值采用模型名次减脚本名次，数值越低越好。", "",
@@ -147,7 +147,61 @@ def main():
              f"八席样本数（席位 0 至 7）为 {[seats[i] for i in range(8)]}。每个种子比较同一待测座位，"
              "其余七席使用内置脚本。测试采用冻结的贪心策略，所有预定样本均纳入统计。"
              "结论适用于该模型、该补丁及脚本对手。重新初始化再训练的波动与对真人的表现需要另外测量。", ""]
-    (args.output / "RESULTS.md").write_text("\n".join(rows), encoding="utf-8")
+    (args.output / "RESULTS.zh-CN.md").write_text("\n".join(rows), encoding="utf-8")
+
+    outcome = {"model_beats_script": "A1 passed the prespecified test.",
+               "criterion_not_met": "A1 fell short of the prespecified criterion.",
+               "insufficient_evidence": "The available games provide insufficient evidence."}[cmp["verdict"]]
+    if args.exploratory:
+        outcome = "Exploratory evaluation."
+    english = [
+        "# Stage A · Training and evaluating A1", "", "English · [<kbd>简体中文</kbd>](RESULTS.zh-CN.md)", "",
+        f"**{outcome}** Across {len(cases)} paired seeds, the mean placement difference "
+        f"(frozen policy minus scripted bot) was **{cmp['mean_model_minus_script']:+.3f}**. "
+        + (f"The paired 95% bootstrap interval was {interval}." if bounds else
+           "The sample was too small for a bootstrap interval.") + " Lower placement is better.", "",
+        "| Policy in the test seat | Mean placement | Top four | First place | Games |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    for key, label in (("model", "Frozen policy"), ("script", "Built-in bot"), ("random", "Random legal actions")):
+        policy = summary["by_policy"][key]
+        english.append(f"| {label} | {policy['mean_placement']:.3f} | {policy['top4_rate']:.1%} "
+                       f"| {policy['first_rate']:.1%} | {policy['games']} |")
+    english += [
+        "", "## Training and selection", "",
+        f"The run used patch {summary['game_version']}, the {spec['preset']} preset, seed {spec['config']['seed']} "
+        f"and trainer commit `{spec['community_commit']}`. It collected {cumulative:,} learner decisions "
+        f"in {last['iteration']} iterations. Iteration {selected} won selection after {totals[selected]:,} "
+        f"decisions, averaging {best['avg_placement']:.3f} on {best['games']} fixed validation games.", "",
+        f"The training log spans {first['time']} to {last['time']} local time. Sampling took "
+        f"{sum(x['rollout_s'] for x in train):.1f} seconds and gradient updates took "
+        f"{sum(x['update_s'] for x in train):.1f} seconds. Validation, startup and disk writes are excluded. "
+        f"The simulator rejected {sum(x['rejected'] for x in train)} learner actions. The trainer dropped "
+        f"{sum(x['dropped'] for x in train)} trajectories and skipped {int(sum(x['skipped'] for x in train))} optimizer updates.", "",
+        f"Frozen checkpoint SHA-256: `{summary['model']['sha256']}`.", "",
+        "![Mean placement on fixed validation games over the course of training](validation.png)", "",
+    ]
+    if all("board_t4" in row and "gold_left_t4" in row for row in (first, last)):
+        english += ["## What changed in play?", "",
+                    f"At the end of recruitment on turn four, learners in the first batch averaged "
+                    f"{first['board_t4']:.2f} minions on board and {first['gold_left_t4']:.2f} unspent gold. "
+                    f"In the last batch they averaged {last['board_t4']:.2f} minions and {last['gold_left_t4']:.2f} "
+                    "unspent gold. The later policy spent more of its early gold and built a larger board.", ""]
+    english += ["## Two games from the paired test", ""]
+    for label, pick in (("Best finish", min), ("Worst finish", max)):
+        case = pick(cases, key=lambda x: x["model"]["placement"])
+        play = case["model"]
+        counts = play["action_counts"]
+        english.append(f"- **{label}.** Seed {case['seed']}, seat {case['seat']}. The model placed "
+                       f"{play['placement']} and the bot placed {case['script']['placement']}. The model bought "
+                       f"{counts.get('buy', 0)} times, refreshed {counts.get('refresh', 0)} times and "
+                       f"upgraded {counts.get('upgrade', 0)} times.")
+    english += ["", "## Scope", "",
+                f"Sample counts for seats 0 through 7 were {[seats[i] for i in range(8)]}. "
+                "Each seed tests the same seat against seven bots, with the model taking its highest-scoring "
+                "legal action. The estimate applies to these weights, opponents and patch. Independent training "
+                "runs and live games would be needed to measure variability across runs and ladder performance.", ""]
+    (args.output / "RESULTS.md").write_text("\n".join(english), encoding="utf-8")
 
 
 if __name__ == "__main__":

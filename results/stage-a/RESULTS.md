@@ -1,32 +1,34 @@
-# 酒馆战棋阶段 A 训练结果
+# Stage A · Training and evaluating A1
 
-**达到预设标准。** 模型与脚本在 512 个独立配对种子上的平均名次差为 **-1.422**，95% 配对自助法区间为 [-1.662, -1.178]。差值采用模型名次减脚本名次，数值越低越好。
+English · [<kbd>简体中文</kbd>](RESULTS.zh-CN.md)
 
-| 待测席位策略 | 平均名次 | 前四率 | 第一率 | 局数 |
+**A1 passed the prespecified test.** Across 512 paired seeds, the mean placement difference (frozen policy minus scripted bot) was **-1.422**. The paired 95% bootstrap interval was [-1.662, -1.178]. Lower placement is better.
+
+| Policy in the test seat | Mean placement | Top four | First place | Games |
 | --- | ---: | ---: | ---: | ---: |
-| 冻结模型 | 3.061 | 80.1% | 18.4% | 512 |
-| 内置脚本 | 4.482 | 49.8% | 11.1% | 512 |
-| 随机合法动作 | 7.971 | 0.0% | 0.0% | 512 |
+| Frozen policy | 3.061 | 80.1% | 18.4% | 512 |
+| Built-in bot | 4.482 | 49.8% | 11.1% | 512 |
+| Random legal actions | 7.971 | 0.0% | 0.0% | 512 |
 
-## 训练与模型选择
+## Training and selection
 
-- 补丁 36.6.3.253932，社区源码提交 `e7a747f3b997ca88fa02670a591339ff91904f9d`，预设 `small`，训练种子 20261130。
-- 共训练 80 次更新，收集 2,635,281 次学习席位的决策。选中第 80 次更新，当时已采集 2,635,281 次决策。验证集为固定的 64 局，该检查点平均名次 3.328。
-- 度量日志从 2026-11-30 10:52:24 至 2026-11-30 11:04:13（本机时间）。累计采样 400.1 秒、梯度更新 236.2 秒。两者的合计未计入验证、写盘、启动和中断时间。
-- 训练记录中有 2 次学习席位动作被环境拒绝，丢弃轨迹 0 条，跳过优化器更新 0 次。发生拒绝时，上游日志只保存计数。
-- 最终测试检查点文件 SHA-256 为 `7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9`。
+The run used patch 36.6.3.253932, the small preset, seed 20261130 and trainer commit `e7a747f3b997ca88fa02670a591339ff91904f9d`. It collected 2,635,281 learner decisions in 80 iterations. Iteration 80 won selection after 2,635,281 decisions, averaging 3.328 on 64 fixed validation games.
 
-![独立验证集上的平均名次变化](validation.png)
+The training log spans 2026-11-30 10:52:24 to 2026-11-30 11:04:13 local time. Sampling took 400.1 seconds and gradient updates took 236.2 seconds. Validation, startup and disk writes are excluded. The simulator rejected 2 learner actions. The trainer dropped 0 trajectories and skipped 0 optimizer updates.
 
-## 模型的打法发生了什么变化
+Frozen checkpoint SHA-256: `7f5bb7fd1c1a5e8a34a6886ec08bd2b8fa4b22ed5c20f0001f5ff1895e5ad2f9`.
 
-观察学习席位在第 4 回合主动结束招募时的局面。第 1 批训练对局中，场上平均有 0.35 个随从，平均剩 2.70 金币。到第 80 批，场上平均有 4.27 个随从，平均剩 0.23 金币。训练后的策略更常把前期金币花出去、建立场面。这些数值来自两批训练轨迹，单次买怪对最终名次的贡献仍需单独实验。
+![Mean placement on fixed validation games over the course of training](validation.png)
 
-## 两局实际决策记录
+## What changed in play?
 
-- 最好名次中的一局使用种子 30000001、席位 1。模型排第 1，同条件脚本排第 3。模型共买入 8 次、刷新 43 次、升本 5 次。逐回合动作可以在 pairs.jsonl 按种子查阅。
-- 最差名次中的一局使用种子 30000009、席位 1。模型排第 8，同条件脚本排第 6。模型共买入 16 次、刷新 9 次、升本 1 次。逐回合动作可以在 pairs.jsonl 按种子查阅。
+At the end of recruitment on turn four, learners in the first batch averaged 0.35 minions on board and 2.70 unspent gold. In the last batch they averaged 4.27 minions and 0.23 unspent gold. The later policy spent more of its early gold and built a larger board.
 
-## 实验范围
+## Two games from the paired test
 
-八席样本数（席位 0 至 7）为 [64, 64, 64, 64, 64, 64, 64, 64]。每个种子比较同一待测座位，其余七席使用内置脚本。测试采用冻结的贪心策略，所有预定样本均纳入统计。结论适用于该模型、该补丁及脚本对手。重新初始化再训练的波动与对真人的表现需要另外测量。
+- **Best finish.** Seed 30000001, seat 1. The model placed 1 and the bot placed 3. The model bought 8 times, refreshed 43 times and upgraded 5 times.
+- **Worst finish.** Seed 30000009, seat 1. The model placed 8 and the bot placed 6. The model bought 16 times, refreshed 9 times and upgraded 1 times.
+
+## Scope
+
+Sample counts for seats 0 through 7 were [64, 64, 64, 64, 64, 64, 64, 64]. Each seed tests the same seat against seven bots, with the model taking its highest-scoring legal action. The estimate applies to these weights, opponents and patch. Independent training runs and live games would be needed to measure variability across runs and ladder performance.
